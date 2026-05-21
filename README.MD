@@ -1,0 +1,1 @@
+El enunciado de este ejercicio especificaba usar OPENAI. Sin embargo al hacer este ejercicio pedía pagar por ella, y se ha optado usar HuggingFace por ser gratuito.

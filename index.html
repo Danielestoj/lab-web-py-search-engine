@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Buscador Semántico</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 700px;
+            margin: 40px auto;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+        }
+        button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+        .resultado {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .titulo {
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .score {
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🔍 Buscador Semántico</h1>
+
+    <input id="query" placeholder="Escribe tu búsqueda..." onkeydown="if(event.key === 'Enter'){ event.preventDefault(); buscar(); }" />
+    <button onclick="buscar()">Buscar</button>
+
+    <div id="resultados"></div>
+
+    <script>
+        async function buscar() {
+            const q = document.getElementById("query").value;
+            const res = await fetch(`http://127.0.0.1:8000/buscar?q=${encodeURIComponent(q)}`);
+            const datos = await res.json();
+
+            const contenedor = document.getElementById("resultados");
+            contenedor.innerHTML = "";
+
+            datos.forEach(item => {
+                contenedor.innerHTML += `
+                    <div class="resultado">
+                        <div class="titulo">${item.titulo}</div>
+                        <div class="score">Score: ${item.score.toFixed(4)}</div>
+                        <p>${item.contenido}</p>
+                    </div>
+                `;
+            });
+        }
+    </script>
+
+</body>
+</html>
